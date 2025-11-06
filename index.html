@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শহীদ শামসুদ্দিন উচ্চ বিদ্যালয় - পরীক্ষার সময়সূচি</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a237e, #283593, #303f9f);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .school-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #FFD700, #FFEC8B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 5px 0;
+        }
+        
+        .title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .accent-bar {
+            height: 5px;
+            width: 150px;
+            background: linear-gradient(to right, #FFD700, #FFA000);
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+        
+        .schedule-container {
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e3f2fd;
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .date {
+            font-weight: 600;
+            color: #1a237e;
+        }
+        
+        .day {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+        
+        .subject {
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        
+        .footer {
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,138.7C960,139,1056,181,1152,197.3C1248,213,1344,203,1392,197.3L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .creator {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            background: linear-gradient(to right, #FFD700, #FFEC8B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+        }
+        
+        .decoration-1 {
+            top: 10px;
+            left: 10px;
+            background: radial-gradient(circle, #FFD700, transparent);
+        }
+        
+        .decoration-2 {
+            bottom: 10px;
+            right: 10px;
+            background: radial-gradient(circle, #1a237e, transparent);
+        }
+        
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 2rem;
+            }
+            
+            .title {
+                font-size: 1.4rem;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+                font-size: 1rem;
+            }
+            
+            .schedule-container {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.6rem;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.9rem;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="decoration decoration-1"></div>
+            <div class="decoration decoration-2"></div>
+            <h1 class="school-name">শহীদ শামসুদ্দিন উচ্চ বিদ্যালয়</h1>
+            <div class="accent-bar"></div>
+            <h2 class="title">পরীক্ষার সময়সূচি</h2>
+        </div>
+        
+        <div class="schedule-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>তারিখ</th>
+                        <th>বার</th>
+                        <th>বিষয়</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="date">২০/১১/২৫</td>
+                        <td class="day">বৃহস্পতিবার</td>
+                        <td class="subject">গণিত</td>
+                    </tr>
+                    <tr>
+                        <td class="date">২৩/১১/২৫</td>
+                        <td class="day">রবিবার</td>
+                        <td class="subject">ইংরেজি ১ম পত্র</td>
+                    </tr>
+                    <tr>
+                        <td class="date">২৪/১১/২৫</td>
+                        <td class="day">সোমবার</td>
+                        <td class="subject">ইংরেজি ২য় পত্র</td>
+                    </tr>
+                    <tr>
+                        <td class="date">২৫/১১/২৫</td>
+                        <td class="day">মঙ্গলবার</td>
+                        <td class="subject">বাংলা ১ম পত্র</td>
+                    </tr>
+                    <tr>
+                        <td class="date">২৬/১১/২৫</td>
+                        <td class="day">বুধবার</td>
+                        <td class="subject">বাংলা ২য় পত্র</td>
+                    </tr>
+                    <tr>
+                        <td class="date">২৭/১১/২৫</td>
+                        <td class="day">বৃহস্পতিবার</td>
+                        <td class="subject">ধর্ম</td>
+                    </tr>
+                    <tr>
+                        <td class="date">৩০/১১/২৫</td>
+                        <td class="day">রবিবার</td>
+                        <td class="subject">ICT</td>
+                    </tr>
+                    <tr>
+                        <td class="date">০১/১২/২৫</td>
+                        <td class="day">সোমবার</td>
+                        <td class="subject">বিজ্ঞান/ব্যবসায় শিক্ষা</td>
+                    </tr>
+                    <tr>
+                        <td class="date">০২/১২/২৫</td>
+                        <td class="day">মঙ্গলবার</td>
+                        <td class="subject">পদার্থবিজ্ঞান/ইতিহাস</td>
+                    </tr>
+                    <tr>
+                        <td class="date">০৩/১২/২৫</td>
+                        <td class="day">বুধবার</td>
+                        <td class="subject">রসায়ন/ভূগোল</td>
+                    </tr>
+                    <tr>
+                        <td class="date">০৪/১২/২৫</td>
+                        <td class="day">বৃহস্পতিবার</td>
+                        <td class="subject">জীববিজ্ঞান/পৌরনীতি</td>
+                    </tr>
+                    <tr>
+                        <td class="date">০৭/১২/২৫</td>
+                        <td class="day">রবিবার</td>
+                        <td class="subject">কৃষি শিক্ষা/উচ্চতর গণিত</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <div class="decoration decoration-1"></div>
+            <div class="decoration decoration-2"></div>
+            <p class="creator">Created By : @𝑺𝒉𝒂𝒊𝒌𝒉 <3🌸</p>
+            <p class="copyright">2025 All Copyright Reserved By "𝑺𝒉𝒂𝒊𝒌𝒉 <3🌸"</p>
+        </div>
+    </div>
+</body>
+</html>
